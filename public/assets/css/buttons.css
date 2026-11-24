@@ -1,0 +1,42 @@
+/* ===== Botões ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn i { transition: transform var(--transition); }
+.btn:hover i { transform: translateX(4px); }
+
+.btn--solid {
+    background: var(--color-orange);
+    color: var(--color-white);
+}
+.btn--solid:hover { background: var(--color-orange-dark, #E56A0C); }
+
+.btn--ghost {
+    background: transparent;
+    color: var(--color-white);
+    outline: 2px solid rgba(255, 255, 255, 0.35);
+    outline-offset: -2px;
+}
+.btn--ghost:hover { outline-color: var(--color-white); }
+
+.btn--outline {
+    background: transparent;
+    color: var(--color-blue);
+    outline: 2px solid var(--color-blue);
+    outline-offset: -2px;
+}
+.btn--outline:hover { background: var(--color-blue); color: var(--color-white); }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .btn i { transition: none; }
+}

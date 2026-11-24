@@ -1,0 +1,93 @@
+/* ===== Estrutura da página e cabeçalhos de secção ===== */
+.home {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-md) var(--space-xl);
+}
+
+.panel {
+    min-width: 0;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.panel__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+/* Cabeçalho */
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.section-head__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    font-size: 1.25rem;
+    color: var(--color-heading);
+}
+
+.section-head__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--color-white);
+    font-size: 1.1rem;
+}
+
+.countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.section-head__link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-blue);
+}
+
+.section-head__link i { transition: transform var(--transition); }
+.section-head__link:hover { color: var(--color-blue-dark, #1558B0); }
+.section-head__link:hover i { transform: translateX(4px); }
+
+/* Foco */
+.home a:focus-visible,
+.home button:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 520px) {
+    .panel { padding: var(--space-sm); }
+    .section-head__title { font-size: 1.05rem; }
+    .section-head__icon { width: 30px; height: 30px; font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-head__link i { transition: none; }
+}

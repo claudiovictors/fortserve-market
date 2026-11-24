@@ -2,9 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function() {
-    return view('pages.home');
-});
+Route::view('/', 'pages.home');
+Route::view('/produto/{slug}', 'pages.product')->name('product.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

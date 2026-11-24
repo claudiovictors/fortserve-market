@@ -1,6 +1,3 @@
-{{-- Ícones: Bootstrap Icons (CDN) — coloca este link no <head> do layout --}}
-{{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> --}}
-
 @php
     $categories = [
         ['label' => 'Loja Alimentar', 'icon' => 'bi-basket',  'color' => 'var(--color-green)',  'url' => '#'],
