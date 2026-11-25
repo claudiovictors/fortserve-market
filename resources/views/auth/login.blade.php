@@ -10,7 +10,7 @@
     <section class="auth-page" aria-label="Autenticação">
         <div class="auth-page__header">
             <a href="{{ route('home.index')  }}" aria-label="Página inicial">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="{{ config('app.name', 'Logo') }}" class="auth-page__logo">
+                <img src="{{ asset('assets/images/favicon.png') }}" alt="{{ config('app.name', 'Logo') }}" class="auth-page__logo">
             </a>
         </div>
 
