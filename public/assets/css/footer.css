@@ -1,8 +1,8 @@
 /* Usa as variáveis do teu :root (--color-primary, --color-blue, etc.) */
 :root {
-    --footer-bg: #0F2A47;
-    --footer-bg-dark: #0B2038;
-    --footer-text: #AAB6C5;
+    --footer-bg: #0f2a47;
+    --footer-bg-dark: #0b2038;
+    --footer-text: #aab6c5;
     --footer-line: rgba(255, 255, 255, 0.1);
 }
 
@@ -20,7 +20,10 @@
     padding-block: var(--space-xl);
 }
 
-.footer__logo img { height: 44px; width: auto; }
+.footer__logo img {
+    height: 44px;
+    width: auto;
+}
 
 .footer__about {
     max-width: 28ch;
@@ -35,10 +38,15 @@
     color: var(--color-white);
 }
 
-.footer__title--spaced { margin-top: var(--space-lg); }
+.footer__title--spaced {
+    margin-top: var(--space-lg);
+}
 
 /* Listas de links */
-.footer__list { display: grid; gap: 0.55rem; }
+.footer__list {
+    display: grid;
+    gap: 0.55rem;
+}
 
 .footer__list a,
 .footer__contact a {
@@ -51,7 +59,10 @@
 }
 
 /* Contactos */
-.footer__contact { display: grid; gap: 0.8rem; }
+.footer__contact {
+    display: grid;
+    gap: 0.8rem;
+}
 
 .footer__contact li {
     display: flex;
@@ -62,11 +73,13 @@
 .footer__contact i {
     margin-top: 0.15rem;
     font-size: 1.05rem;
-    color: var(--color-orange);
 }
 
 /* Selos */
-.footer__seals { display: grid; gap: 0.7rem; }
+.footer__seals {
+    display: grid;
+    gap: 0.7rem;
+}
 
 .footer__seals li {
     display: flex;
@@ -81,26 +94,28 @@
 }
 
 /* Pagamentos */
-.footer__payments { display: grid; gap: 0.6rem; }
+.footer__payments {
+    display: grid;
+    gap: 0.6rem;
+}
 
 .footer__payments li {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     padding: 0.55rem 0.8rem;
-    border: 1px solid var(--footer-line);
-    border-radius: var(--radius-sm);
-    color: var(--color-white);
     font-weight: 500;
 }
 
 .footer__payments i {
     font-size: 1.15rem;
-    color: var(--color-yellow);
 }
 
 /* Redes sociais */
-.footer__socials { display: flex; gap: 0.6rem; }
+.footer__socials {
+    display: flex;
+    gap: 0.6rem;
+}
 
 .footer__socials a {
     display: grid;
@@ -138,8 +153,12 @@
 
 /* Responsivo */
 @media (max-width: 1100px) {
-    .footer__grid { grid-template-columns: repeat(3, 1fr); }
-    .footer__brand { grid-column: 1 / -1; }
+    .footer__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 640px) {
@@ -149,15 +168,23 @@
         padding-block: var(--space-lg);
     }
     .footer__brand,
-    .footer__grid > section:nth-of-type(n+2) { grid-column: 1 / -1; }
+    .footer__grid > section:nth-of-type(n + 2) {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .footer__socials a { transition: none; transform: none; }
+    .footer__socials a {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* ===== Botão flutuante do WhatsApp ===== */
-:root { --whatsapp: #25D366; --whatsapp-dark: #1EBE5A; }
+:root {
+    --whatsapp: #25d366;
+    --whatsapp-dark: #1ebe5a;
+}
 
 .whatsapp {
     position: fixed;
@@ -177,17 +204,25 @@
     transition: background var(--transition);
 }
 
-.whatsapp i { font-size: 28px; line-height: 1; }
+.whatsapp i {
+    font-size: 28px;
+    line-height: 1;
+}
 
 .whatsapp span {
     max-width: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-width 0.3s ease, opacity 0.2s ease, margin 0.3s ease;
+    transition:
+        max-width 0.3s ease,
+        opacity 0.2s ease,
+        margin 0.3s ease;
 }
 
 .whatsapp:hover,
-.whatsapp:focus-visible { background: var(--whatsapp-dark); }
+.whatsapp:focus-visible {
+    background: var(--whatsapp-dark);
+}
 
 .whatsapp:hover span,
 .whatsapp:focus-visible span {
@@ -203,12 +238,26 @@
 
 /* Páginas com barra de compra fixa (produto, no telemóvel) */
 @media (max-width: 700px) {
-    .whatsapp { right: 1rem; bottom: 1rem; height: 52px; padding: 0 12px; }
-    body:has(.buybar) .whatsapp { bottom: 5.5rem; }
+    .whatsapp {
+        right: 1rem;
+        bottom: 1rem;
+        height: 52px;
+        padding: 0 12px;
+    }
+    body:has(.buybar) .whatsapp {
+        bottom: 5.5rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .whatsapp, .whatsapp span { transition: none; }
+    .whatsapp,
+    .whatsapp span {
+        transition: none;
+    }
 }
 
-@media print { .whatsapp { display: none; } }
+@media print {
+    .whatsapp {
+        display: none;
+    }
+}

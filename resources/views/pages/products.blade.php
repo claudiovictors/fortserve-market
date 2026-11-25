@@ -201,7 +201,7 @@
     <main class="home container catalog-page">
 
         <nav class="breadcrumb" aria-label="Caminho">
-            <a href="/">Início</a>
+            <a href="{{ route('home.index') }}">Início</a>
             <i class="bi bi-chevron-right"></i>
             @if ($f['cat'])
                 <a href="{{ $base }}">Produtos</a>
@@ -374,7 +374,7 @@
                     <div class="panel">
                         <div class="product-grid product-grid--4">
                             @foreach ($shown as $product)
-                                @include('components._product-card', ['product' => $product])
+                                @include('components.products._product-card', ['product' => $product])
                             @endforeach
                         </div>
                     </div>
@@ -415,7 +415,7 @@
             </section>
         </form>
 
-        @include('components._benefits')
+        @include('components.products._benefits')
     </main>
 @endsection
 

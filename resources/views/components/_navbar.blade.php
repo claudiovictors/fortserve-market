@@ -1,17 +1,14 @@
-{{-- Ícones: Bootstrap Icons (CDN) — coloca este link no <head> do layout --}}
-{{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> --}}
-
 @php
     $categories = [
-        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket',  'color' => 'var(--color-green)',  'url' => url('/produtos?categoria=alimentar')],
-        ['label' => 'Construção',     'icon' => 'bi-hammer',  'color' => 'var(--color-yellow)', 'url' => url('/produtos?categoria=construcao')],
-        ['label' => 'Informática',    'icon' => 'bi-laptop',  'color' => 'var(--color-blue)',   'url' => url('/produtos?categoria=informatica')],
-        ['label' => 'Marketplace',    'icon' => 'bi-shop',    'color' => 'var(--color-orange)', 'url' => url('/produtos')],
+        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket',  'color' => 'var(--color-green)',  'url' => url('/products?category=alimentar')],
+        ['label' => 'Construção',     'icon' => 'bi-hammer',  'color' => 'var(--color-yellow)', 'url' => url('/products?category=construcao')],
+        ['label' => 'Informática',    'icon' => 'bi-laptop',  'color' => 'var(--color-blue)',   'url' => url('/products?category=informatica')],
+        ['label' => 'Marketplace',    'icon' => 'bi-shop',    'color' => 'var(--color-orange)', 'url' => url('/products')],
     ];
 
     $account = [
         ['label' => 'Lista de Desejos',    'icon' => 'bi-heart',    'url' => '#'],
-        ['label' => 'Carrinho de Compras', 'icon' => 'bi-cart3',    'url' => url('/carrinho')],
+        ['label' => 'Carrinho de Compras', 'icon' => 'bi-cart3',    'url' => route('cart.index')],
         ['label' => 'Minha Conta',         'icon' => 'bi-person',   'url' => '#'],
     ];
 @endphp
@@ -19,17 +16,15 @@
 <header class="navbar">
     {{-- Linha superior --}}
     <div class="navbar__top container">
-        <button class="navbar__burger navbar__burger--mobile" type="button"
-                data-menu-open aria-label="Abrir menu" aria-controls="drawer">
+        <button class="navbar__burger navbar__burger--mobile" type="button" data-menu-open aria-label="Abrir menu" aria-controls="drawer">
             <i class="bi bi-list"></i>
         </button>
 
-        <a href="/" class="navbar__logo" aria-label="Página inicial">
-            {{-- Troca pelo teu logo --}}
+        <a href="{{ route('home.index') }}" class="navbar__logo" aria-label="Página inicial">
             <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" height="48">
         </a>
 
-        <form class="navbar__search" action="{{ url('/produtos') }}" method="GET" role="search">
+        <form class="navbar__search" action="{{ route('products.index') }}" method="GET" role="search">
             <input type="search" name="q" placeholder="O que procuras?" aria-label="Pesquisar">
             <button type="submit" aria-label="Pesquisar"><i class="bi bi-search"></i></button>
         </form>
@@ -44,10 +39,7 @@
                 <span>Entrar</span>
                 <i class="bi bi-chevron-down navbar__caret"></i>
             </a>
-            <a href="#" class="navbar__action navbar__action--icon" aria-label="Lista de desejos">
-                <i class="bi bi-heart"></i>
-            </a>
-            <a href="{{ url('/carrinho') }}" class="navbar__action navbar__action--icon" aria-label="Carrinho">
+            <a href="{{ route('cart.index') }}" class="navbar__action navbar__action--icon" aria-label="Carrinho">
                 <i class="bi bi-cart3"></i>
                 <span class="navbar__badge">0</span>
             </a>

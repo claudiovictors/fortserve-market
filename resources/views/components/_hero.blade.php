@@ -1,30 +1,22 @@
 @php
-    // Carrossel principal (esquerda)
+    // Carrossel principal (largura total)
     $slides = [
-        ['image' => 'assets/products/banner.jpg',    'mobile' => null, 'alt' => 'Destaque 1', 'url' => '#'],
-        ['image' => 'assets/products/banner1.jpg',   'mobile' => null, 'alt' => 'Destaque 2', 'url' => '#'],
-        ['image' => 'assets/products/banner2.jpg',   'mobile' => null, 'alt' => 'Destaque 3', 'url' => '#'],
-        ['image' => 'assets/products/banner3.webp',  'mobile' => null, 'alt' => 'Destaque 4', 'url' => '#'],
-    ];
-
-    // Dois banners fixos (direita). Sem "image", mostra o texto sobre a cor de fundo.
-    $banners = [
-        ['image' => null, 'alt' => 'Cupons', 'url' => '#', 'bg' => 'var(--color-orange)',
-         'text' => 'Aproveite ofertas com cupões de desconto'],
-        ['image' => null, 'alt' => 'Lojas oficiais', 'url' => '#', 'bg' => 'var(--color-primary)',
-         'text' => 'Lojas oficiais com produtos de confiança'],
+        ['image' => 'assets/banners/banner-4.jpeg',   'mobile' => null, 'alt' => 'Destaque 1', 'url' => route('products.index')],
+        ['image' => 'assets/banners/banner-1.jpeg',  'mobile' => null, 'alt' => 'Destaque 2', 'url' => route('products.index')],
+        ['image' => 'assets/banners/banner-2.jpeg',  'mobile' => null, 'alt' => 'Destaque 3', 'url' => route('products.index')],
+        ['image' => 'assets/banners/banner-3.jpeg', 'mobile' => null, 'alt' => 'Destaque 4', 'url' => route('products.index')],
     ];
 
     // Atalhos por baixo do hero
     $shortcuts = [
-        ['label' => 'Ofertas',        'icon' => 'bi-tag-fill',          'color' => 'var(--color-orange)', 'url' => url('/produtos?promo=1&ordem=desconto')],
+        ['label' => 'Ofertas',        'icon' => 'bi-tag-fill',          'color' => 'var(--color-orange)', 'url' => url('/products?promo=1&ordem=desconto')],
         ['label' => 'Cupões',         'icon' => 'bi-ticket-perforated', 'color' => 'var(--color-orange)', 'url' => '#'],
-        ['label' => 'Novidades',      'icon' => 'bi-stars',             'color' => 'var(--color-yellow)', 'url' => url('/produtos')],
-        ['label' => 'Mais vendidos',  'icon' => 'bi-fire',              'color' => 'var(--color-orange)', 'url' => url('/produtos?ordem=vendidos')],
-        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',      'color' => 'var(--color-green)',  'url' => url('/produtos?categoria=alimentar')],
-        ['label' => 'Construção',     'icon' => 'bi-bricks',            'color' => 'var(--color-yellow)', 'url' => url('/produtos?categoria=construcao')],
-        ['label' => 'Informática',    'icon' => 'bi-laptop',            'color' => 'var(--color-blue)',   'url' => url('/produtos?categoria=informatica')],
-        ['label' => 'Marketplace',    'icon' => 'bi-shop-window',       'color' => 'var(--color-orange)', 'url' => url('/produtos')],
+        ['label' => 'Novidades',      'icon' => 'bi-stars',             'color' => 'var(--color-yellow)', 'url' => url('/products')],
+        ['label' => 'Mais vendidos',  'icon' => 'bi-fire',              'color' => 'var(--color-orange)', 'url' => url('/products?ordem=vendidos')],
+        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',      'color' => 'var(--color-green)',  'url' => url('/products?categoria=alimentar')],
+        ['label' => 'Construção',     'icon' => 'bi-bricks',            'color' => 'var(--color-yellow)', 'url' => url('/products?categoria=construcao')],
+        ['label' => 'Informática',    'icon' => 'bi-laptop',            'color' => 'var(--color-blue)',   'url' => url('/products?categoria=informatica')],
+        ['label' => 'Marketplace',    'icon' => 'bi-shop-window',       'color' => 'var(--color-orange)', 'url' => url('/products')],
         ['label' => 'Vender',         'icon' => 'bi-cash-coin',         'color' => 'var(--color-green)',  'url' => '#'],
     ];
 @endphp
@@ -64,18 +56,6 @@
             </div>
         </div>
 
-        {{-- Banners laterais --}}
-        <div class="hero__side">
-            @foreach ($banners as $banner)
-                <a href="{{ $banner['url'] }}" class="hero__banner" style="--banner-bg: {{ $banner['bg'] }}">
-                    @if ($banner['image'])
-                        <img src="{{ asset($banner['image']) }}" alt="{{ $banner['alt'] }}">
-                    @else
-                        <span>{{ $banner['text'] }}</span>
-                    @endif
-                </a>
-            @endforeach
-        </div>
     </div>
 
     {{-- Atalhos --}}

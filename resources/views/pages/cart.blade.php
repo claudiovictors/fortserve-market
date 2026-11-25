@@ -169,13 +169,13 @@
             <a href="/" class="btn btn--solid">Ver ofertas <i class="bi bi-arrow-right"></i></a>
         </section>
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Também pode gostar', 'icon' => 'bi-stars',
             'color' => 'var(--color-blue)', 'link' => '#',
             'products' => $related,
         ])
 
-        @include('components._benefits')
+        @include('components.products._benefits')
     </main>
 
     <div class="toast" role="status" aria-live="polite"></div>

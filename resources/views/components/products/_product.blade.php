@@ -159,8 +159,8 @@
         </nav>
 
         <section class="panel product-top">
-            @include('components._product-gallery')
-            @include('components._product-buybox')
+            @include('components.products._product-gallery')
+            @include('components.products._product-buybox')
         </section>
 
         <nav class="page-nav" aria-label="Secções do produto">
@@ -170,17 +170,17 @@
             <a href="#perguntas">Perguntas</a>
         </nav>
 
-        @include('components._product-details')
-        @include('components._product-reviews')
-        @include('components._product-questions')
+        @include('components.products._product-details')
+        @include('components.products._product-reviews')
+        @include('components.products._product-questions')
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Também pode gostar', 'icon' => 'bi-stars',
             'color' => 'var(--color-blue)', 'link' => '#',
             'products' => $related,
         ])
 
-        @include('components._benefits')
+        @include('components.products._benefits')
     </main>
 
     {{-- Barra de compra fixa (telemóvel) --}}

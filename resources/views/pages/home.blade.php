@@ -19,7 +19,7 @@
             'title' => $title, 'price' => $price, 'old' => $old, 'sold' => $sold,
             'city'  => $city,  'tag'   => $tag,
             'image' => $images[$n++ % count($images)],
-            'url'   => url('/produto/demo'),
+            'url'   => route('products.index'),
         ];
     };
 
@@ -91,47 +91,47 @@
 
     <main class="home container">
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Ofertas do dia', 'icon' => 'bi-lightning-charge-fill',
-            'color' => 'var(--color-orange)', 'link' => url('/produtos?promo=1&ordem=desconto'), 'countdown' => true,
+            'color' => 'var(--color-orange)', 'link' => route('products.index'), 'countdown' => true,
             'products' => $deals,
         ])
 
         @include('components._promo-banners')
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Mais vendidos', 'icon' => 'bi-fire',
-            'color' => 'var(--color-orange)', 'link' => url('/produtos?ordem=vendidos'),
+            'color' => 'var(--color-orange)', 'link' => route('products.index'),
             'products' => $best,
         ])
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',
-            'color' => 'var(--color-green)', 'link' => url('/produtos?categoria=alimentar'),
+            'color' => 'var(--color-green)', 'link' => route('products.index'),
             'products' => $food,
         ])
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Construção', 'icon' => 'bi-bricks',
-            'color' => 'var(--color-yellow)', 'link' => url('/produtos?categoria=construcao'),
+            'color' => 'var(--color-yellow)', 'link' => route('products.index'),
             'products' => $build,
         ])
 
-        @include('components._seller-cta')
+        @include('components.products._seller-cta')
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Informática', 'icon' => 'bi-laptop',
-            'color' => 'var(--color-blue)', 'link' => url('/produtos?categoria=informatica'),
+            'color' => 'var(--color-blue)', 'link' => route('products.index'),
             'products' => $tech,
         ])
 
-        @include('components._product-section', [
+        @include('components.products._product-section', [
             'title' => 'Para si', 'icon' => 'bi-stars',
-            'color' => 'var(--color-blue)', 'link' => url('/produtos'),
+            'color' => 'var(--color-blue)', 'link' => route('products.index'),
             'products' => $forYou, 'more' => 'Ver mais produtos',
         ])
 
-        @include('components._benefits')
+        @include('components.products._benefits')
     </main>
 @endsection
 
