@@ -17,14 +17,14 @@
 
     // Atalhos por baixo do hero
     $shortcuts = [
-        ['label' => 'Ofertas',        'icon' => 'bi-tag-fill',          'color' => 'var(--color-orange)', 'url' => '#'],
+        ['label' => 'Ofertas',        'icon' => 'bi-tag-fill',          'color' => 'var(--color-orange)', 'url' => url('/produtos?promo=1&ordem=desconto')],
         ['label' => 'Cupões',         'icon' => 'bi-ticket-perforated', 'color' => 'var(--color-orange)', 'url' => '#'],
-        ['label' => 'Novidades',      'icon' => 'bi-stars',             'color' => 'var(--color-yellow)', 'url' => '#'],
-        ['label' => 'Mais vendidos',  'icon' => 'bi-fire',              'color' => 'var(--color-orange)', 'url' => '#'],
-        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',      'color' => 'var(--color-green)',  'url' => '#'],
-        ['label' => 'Construção',     'icon' => 'bi-bricks',            'color' => 'var(--color-yellow)', 'url' => '#'],
-        ['label' => 'Informática',    'icon' => 'bi-laptop',            'color' => 'var(--color-blue)',   'url' => '#'],
-        ['label' => 'Marketplace',    'icon' => 'bi-shop-window',       'color' => 'var(--color-orange)', 'url' => '#'],
+        ['label' => 'Novidades',      'icon' => 'bi-stars',             'color' => 'var(--color-yellow)', 'url' => url('/produtos')],
+        ['label' => 'Mais vendidos',  'icon' => 'bi-fire',              'color' => 'var(--color-orange)', 'url' => url('/produtos?ordem=vendidos')],
+        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',      'color' => 'var(--color-green)',  'url' => url('/produtos?categoria=alimentar')],
+        ['label' => 'Construção',     'icon' => 'bi-bricks',            'color' => 'var(--color-yellow)', 'url' => url('/produtos?categoria=construcao')],
+        ['label' => 'Informática',    'icon' => 'bi-laptop',            'color' => 'var(--color-blue)',   'url' => url('/produtos?categoria=informatica')],
+        ['label' => 'Marketplace',    'icon' => 'bi-shop-window',       'color' => 'var(--color-orange)', 'url' => url('/produtos')],
         ['label' => 'Vender',         'icon' => 'bi-cash-coin',         'color' => 'var(--color-green)',  'url' => '#'],
     ];
 @endphp

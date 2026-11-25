@@ -38,6 +38,10 @@
             @endif
         </p>
 
+        @if (!empty($product['rating']))
+            <p class="product__rating"><i class="bi bi-star-fill"></i> {{ number_format($product['rating'], 1, ',', '') }}</p>
+        @endif
+
         @if (!empty($product['sold']))
             <p class="product__sold">{{ $product['sold'] }}</p>
         @endif

@@ -1,9 +1,12 @@
+{{-- Ícones: Bootstrap Icons (CDN) — coloca este link no <head> do layout --}}
+{{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> --}}
+
 @php
     $categories = [
-        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket',  'color' => 'var(--color-green)',  'url' => '#'],
-        ['label' => 'Construção',     'icon' => 'bi-hammer',  'color' => 'var(--color-yellow)', 'url' => '#'],
-        ['label' => 'Informática',    'icon' => 'bi-laptop',  'color' => 'var(--color-blue)',   'url' => '#'],
-        ['label' => 'Marketplace',    'icon' => 'bi-shop',    'color' => 'var(--color-orange)', 'url' => '#'],
+        ['label' => 'Loja Alimentar', 'icon' => 'bi-basket',  'color' => 'var(--color-green)',  'url' => url('/produtos?categoria=alimentar')],
+        ['label' => 'Construção',     'icon' => 'bi-hammer',  'color' => 'var(--color-yellow)', 'url' => url('/produtos?categoria=construcao')],
+        ['label' => 'Informática',    'icon' => 'bi-laptop',  'color' => 'var(--color-blue)',   'url' => url('/produtos?categoria=informatica')],
+        ['label' => 'Marketplace',    'icon' => 'bi-shop',    'color' => 'var(--color-orange)', 'url' => url('/produtos')],
     ];
 
     $account = [
@@ -26,7 +29,7 @@
             <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" height="48">
         </a>
 
-        <form class="navbar__search" action="#" method="GET" role="search">
+        <form class="navbar__search" action="{{ url('/produtos') }}" method="GET" role="search">
             <input type="search" name="q" placeholder="O que procuras?" aria-label="Pesquisar">
             <button type="submit" aria-label="Pesquisar"><i class="bi bi-search"></i></button>
         </form>

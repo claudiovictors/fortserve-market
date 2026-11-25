@@ -93,7 +93,7 @@
 
         @include('components._product-section', [
             'title' => 'Ofertas do dia', 'icon' => 'bi-lightning-charge-fill',
-            'color' => 'var(--color-orange)', 'link' => '#', 'countdown' => true,
+            'color' => 'var(--color-orange)', 'link' => url('/produtos?promo=1&ordem=desconto'), 'countdown' => true,
             'products' => $deals,
         ])
 
@@ -101,19 +101,19 @@
 
         @include('components._product-section', [
             'title' => 'Mais vendidos', 'icon' => 'bi-fire',
-            'color' => 'var(--color-orange)', 'link' => '#',
+            'color' => 'var(--color-orange)', 'link' => url('/produtos?ordem=vendidos'),
             'products' => $best,
         ])
 
         @include('components._product-section', [
             'title' => 'Loja Alimentar', 'icon' => 'bi-basket2-fill',
-            'color' => 'var(--color-green)', 'link' => '#',
+            'color' => 'var(--color-green)', 'link' => url('/produtos?categoria=alimentar'),
             'products' => $food,
         ])
 
         @include('components._product-section', [
             'title' => 'Construção', 'icon' => 'bi-bricks',
-            'color' => 'var(--color-yellow)', 'link' => '#',
+            'color' => 'var(--color-yellow)', 'link' => url('/produtos?categoria=construcao'),
             'products' => $build,
         ])
 
@@ -121,13 +121,13 @@
 
         @include('components._product-section', [
             'title' => 'Informática', 'icon' => 'bi-laptop',
-            'color' => 'var(--color-blue)', 'link' => '#',
+            'color' => 'var(--color-blue)', 'link' => url('/produtos?categoria=informatica'),
             'products' => $tech,
         ])
 
         @include('components._product-section', [
             'title' => 'Para si', 'icon' => 'bi-stars',
-            'color' => 'var(--color-blue)', 'link' => '#',
+            'color' => 'var(--color-blue)', 'link' => url('/produtos'),
             'products' => $forYou, 'more' => 'Ver mais produtos',
         ])
 

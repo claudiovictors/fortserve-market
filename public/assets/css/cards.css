@@ -131,6 +131,17 @@
     color: var(--color-text-muted);
 }
 
+.product__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-heading);
+}
+
+.product__rating i { color: var(--color-yellow); font-size: 0.75rem; }
+
 .product__sold { font-size: 0.8rem; color: var(--color-text); }
 
 .product__city {
