@@ -8,7 +8,7 @@
 
     $account = [
         ['label' => 'Lista de Desejos',    'icon' => 'bi-heart',    'url' => '#'],
-        ['label' => 'Carrinho de Compras', 'icon' => 'bi-cart3',    'url' => '#'],
+        ['label' => 'Carrinho de Compras', 'icon' => 'bi-cart3',    'url' => url('/carrinho')],
         ['label' => 'Minha Conta',         'icon' => 'bi-person',   'url' => '#'],
     ];
 @endphp
@@ -16,13 +16,14 @@
 <header class="navbar">
     {{-- Linha superior --}}
     <div class="navbar__top container">
-        <button class="navbar__burger navbar__burger--mobile" type="button" data-menu-open aria-label="Abrir menu" aria-controls="drawer">
+        <button class="navbar__burger navbar__burger--mobile" type="button"
+                data-menu-open aria-label="Abrir menu" aria-controls="drawer">
             <i class="bi bi-list"></i>
         </button>
 
         <a href="/" class="navbar__logo" aria-label="Página inicial">
             {{-- Troca pelo teu logo --}}
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" height="48">
         </a>
 
         <form class="navbar__search" action="#" method="GET" role="search">
@@ -40,10 +41,10 @@
                 <span>Entrar</span>
                 <i class="bi bi-chevron-down navbar__caret"></i>
             </a>
-            <!--<a href="#" class="navbar__action navbar__action--icon" aria-label="Lista de desejos">
+            <a href="#" class="navbar__action navbar__action--icon" aria-label="Lista de desejos">
                 <i class="bi bi-heart"></i>
-            </a>-->
-            <a href="#" class="navbar__action navbar__action--icon" aria-label="Carrinho">
+            </a>
+            <a href="{{ url('/carrinho') }}" class="navbar__action navbar__action--icon" aria-label="Carrinho">
                 <i class="bi bi-cart3"></i>
                 <span class="navbar__badge">0</span>
             </a>

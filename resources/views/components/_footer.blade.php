@@ -1,7 +1,14 @@
 @php
+    // Número em formato internacional, sem "+" nem espaços (ex.: 244923000000)
+    $whatsapp = [
+        'number'  => '244923000000',
+        'message' => 'Olá! Preciso de ajuda com a minha compra.',
+    ];
     $faq = [
+        ['label' => 'Assistência Técnica',    'url' => '#'],
         ['label' => 'FAQ',                    'url' => '#'],
         ['label' => 'Fala Connosco',          'url' => '#'],
+        ['label' => 'Pós-venda',              'url' => '#'],
         ['label' => 'Termos e Condições',     'url' => '#'],
         ['label' => 'Formas de Pagamento',    'url' => '#'],
         ['label' => 'Política de Privacidade','url' => '#'],
@@ -28,10 +35,10 @@
         {{-- Marca + selos --}}
         <section class="footer__col footer__brand">
             <a href="/" class="footer__logo" aria-label="Página inicial">
-                <img src="{{ asset('assets/images/logo-white.png') }}" alt="Logo" height="44">
+                <img src="{{ asset('images/logo-white.svg') }}" alt="Logo" height="44">
             </a>
             <p class="footer__about">
-                 Alimentação, construção, informática e muito mais, num só lugar e com entrega em casa ou na obra.
+                Alimentação, construção, informática e muito mais, num só lugar e com entrega em casa ou na obra.
             </p>
 
             <h3 class="footer__title">Site Seguro</h3>
@@ -65,9 +72,10 @@
         <section class="footer__col">
             <h3 class="footer__title">Suporte</h3>
             <ul class="footer__contact">
-                <li><i class="bi bi-clock"></i><span>Segunda a Sexta, das 8h - 17h</span></li>
-                <li><i class="bi bi-telephone"></i><a href="tel:+244222000000">000 000 000</a></li>
-                <li><i class="bi bi-whatsapp"></i><a href="https://wa.me/244923000000" target="_blank" rel="noopener">923 000 000</a></li>
+                <li><i class="bi bi-clock"></i><span>Segunda a Sexta, das 8h às 17h</span></li>
+                <li><i class="bi bi-telephone"></i><a href="tel:+244222000000">222 000 000</a></li>
+                <li><i class="bi bi-telephone"></i><a href="tel:+244923000000">923 000 000</a></li>
+                <li><i class="bi bi-whatsapp"></i><a href="https://wa.me/{{ $whatsapp['number'] }}" target="_blank" rel="noopener">923 000 000</a></li>
                 <li><i class="bi bi-envelope"></i><a href="mailto:cliente@exemplo.ao">cliente@exemplo.ao</a></li>
             </ul>
         </section>
@@ -100,3 +108,10 @@
         </div>
     </div>
 </footer>
+
+{{-- Botão flutuante do WhatsApp --}}
+<a href="https://wa.me/{{ $whatsapp['number'] }}?text={{ rawurlencode($whatsapp['message']) }}"
+   class="whatsapp" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span>Fala connosco</span>
+</a>
