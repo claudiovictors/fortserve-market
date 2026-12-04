@@ -1,0 +1,177 @@
+/* ===== Estrutura: carrossel em largura total ===== */
+.hero {
+    margin-top: var(--space-md);
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+/* ===== Carrossel ===== */
+.hero__carousel {
+    position: relative;
+    min-width: 0;
+}
+
+.hero__stage {
+    display: grid; /* todos os slides na mesma célula */
+    width: 100%;
+    aspect-ratio: 3 / 1; /* ajusta à proporção das tuas imagens */
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+}
+
+.hero__slide {
+    grid-area: 1 / 1;
+    display: block;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s;
+}
+
+.hero__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero__slide picture,
+.hero__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dots */
+.hero__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 0.6rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hero__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.hero__dot:hover {
+    background: var(--color-white);
+}
+
+.hero__dot.is-active {
+    background: var(--color-orange);
+    transform: scale(1.2);
+}
+
+/* ===== Atalhos ===== */
+.hero__shortcuts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: var(--space-xs);
+    padding-block: var(--space-md) var(--space-xs);
+}
+
+.shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.25;
+}
+
+.shortcut__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--shortcut-color);
+    font-size: 1.35rem;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.shortcut:hover {
+    color: var(--color-text);
+}
+
+.shortcut:hover .shortcut__icon {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    background: color-mix(
+        in srgb,
+        var(--shortcut-color) 10%,
+        var(--color-surface)
+    );
+}
+
+/* Foco */
+.hero a:focus-visible,
+.hero button:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+    .hero__stage {
+        aspect-ratio: 2.2 / 1;
+    }
+
+    /* Atalhos com scroll horizontal */
+    .hero__shortcuts {
+        grid-auto-columns: 84px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+    .hero__shortcuts::-webkit-scrollbar {
+        display: none;
+    }
+    .shortcut {
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero__stage {
+        aspect-ratio: 16 / 9;
+    } /* com imagem "mobile" mais alta, usa 4 / 5 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__slide,
+    .hero__dot,
+    .shortcut__icon {
+        transition: none;
+    }
+    .shortcut:hover .shortcut__icon {
+        transform: none;
+    }
+}

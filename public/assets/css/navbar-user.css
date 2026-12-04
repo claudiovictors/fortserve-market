@@ -1,0 +1,185 @@
+/* ===== Ajustes pequenos do cabeçalho (sem alterar os estilos globais) ===== */
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Ícone de localização sem texto, com tooltip discreto */
+.navbar__locate {
+    padding: 0.2rem;
+}
+
+.navbar__locate::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 70;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-primary, #0B2545);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -3px);
+    transition: opacity var(--transition, 0.2s ease), transform var(--transition, 0.2s ease), visibility var(--transition, 0.2s ease);
+}
+
+.navbar__locate:hover::after,
+.navbar__locate:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Nome do utilizador sempre numa única linha */
+.navbar__account {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.navbar__account-trigger {
+    max-width: 220px;
+    padding: 0.2rem 0;
+    gap: 0.45rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.navbar__account-name {
+    display: block;
+    min-width: 0;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+.navbar__caret {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.navbar__caret.is-open {
+    transform: rotate(180deg);
+}
+
+/* Menu flutuante */
+.navbar__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 80;
+    width: max-content;
+    min-width: 232px;
+    max-width: calc(100vw - 32px);
+    padding: 0.4rem;
+    border: 1px solid var(--color-border, #E5E7EB);
+    border-radius: 12px;
+    background: var(--color-white, #fff);
+    box-shadow: 0 16px 40px rgba(11, 37, 69, 0.14);
+    transform-origin: top right;
+}
+
+.navbar__menu::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 22px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border-top: 1px solid var(--color-border, #E5E7EB);
+    border-left: 1px solid var(--color-border, #E5E7EB);
+    transform: rotate(45deg);
+}
+
+.navbar__menu a,
+.navbar__menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-soft, #4b5563);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.navbar__menu a i,
+.navbar__menu button i {
+    width: 1.1rem;
+    flex-shrink: 0;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.navbar__menu a:hover,
+.navbar__menu a:focus-visible,
+.navbar__menu button:hover,
+.navbar__menu button:focus-visible {
+    background: var(--color-blue-soft, #e8f1fc);
+    color: var(--color-blue, #1E6FD9);
+}
+
+.navbar__menu-divider {
+    height: 1px;
+    margin: 0.35rem 0.5rem;
+    background: var(--color-border, #E5E7EB);
+}
+
+.navbar__menu-logout {
+    color: #a83232;
+}
+
+.navbar__menu-logout:hover,
+.navbar__menu-logout:focus-visible {
+    background: #fdecec;
+    color: #8f2424;
+}
+
+@media (max-width: 992px) {
+    /* Nome e seta dão lugar ao ícone; o menu continua acessível ao toque */
+    .navbar__account-trigger {
+        max-width: none;
+        padding: 0.2rem;
+    }
+
+    .navbar__menu {
+        right: -8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar__menu {
+        min-width: 220px;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar__locate::after,
+    .navbar__caret,
+    .navbar__menu a,
+    .navbar__menu button {
+        transition: none;
+    }
+}

@@ -1,0 +1,263 @@
+/* Usa as variáveis do teu :root (--color-primary, --color-blue, etc.) */
+:root {
+    --footer-bg: #0f2a47;
+    --footer-bg-dark: #0b2038;
+    --footer-text: #aab6c5;
+    --footer-line: rgba(255, 255, 255, 0.1);
+}
+
+.footer {
+    margin-top: var(--space-xl);
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    font-size: 0.92rem;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 0.8fr 1.2fr 1.2fr;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+}
+
+.footer__logo img {
+    height: 44px;
+    width: auto;
+}
+
+.footer__about {
+    max-width: 28ch;
+    margin-block: var(--space-sm) var(--space-lg);
+    line-height: 1.5;
+}
+
+.footer__title {
+    margin-bottom: var(--space-sm);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+.footer__title--spaced {
+    margin-top: var(--space-lg);
+}
+
+/* Listas de links */
+.footer__list {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.footer__list a,
+.footer__contact a {
+    color: var(--footer-text);
+}
+
+.footer__list a:hover,
+.footer__contact a:hover {
+    color: var(--color-white);
+}
+
+/* Contactos */
+.footer__contact {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.footer__contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.footer__contact i {
+    margin-top: 0.15rem;
+    font-size: 1.05rem;
+}
+
+/* Selos */
+.footer__seals {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.footer__seals li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-white);
+}
+
+.footer__seals i {
+    font-size: 1.4rem;
+    color: var(--color-green);
+}
+
+/* Pagamentos */
+.footer__payments {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.footer__payments li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.8rem;
+    font-weight: 500;
+}
+
+.footer__payments i {
+    font-size: 1.15rem;
+}
+
+/* Redes sociais */
+.footer__socials {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.footer__socials a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+    font-size: 1.15rem;
+}
+
+.footer__socials a:hover {
+    background: var(--color-blue);
+    transform: translateY(-2px);
+}
+
+/* Barra inferior */
+.footer__bottom {
+    background: var(--footer-bg-dark);
+    border-top: 1px solid var(--footer-line);
+}
+
+.footer__bottom-inner {
+    padding-block: var(--space-sm);
+    font-size: 0.85rem;
+}
+
+/* Foco visível */
+.footer a:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+    .footer__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+        padding-block: var(--space-lg);
+    }
+    .footer__brand,
+    .footer__grid > section:nth-of-type(n + 2) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer__socials a {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ===== Botão flutuante do WhatsApp ===== */
+:root {
+    --whatsapp: #25d366;
+    --whatsapp-dark: #1ebe5a;
+}
+
+.whatsapp {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 14px;
+    border-radius: var(--radius-full);
+    background: var(--whatsapp);
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    transition: background var(--transition);
+}
+
+.whatsapp i {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.whatsapp span {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-width 0.3s ease,
+        opacity 0.2s ease,
+        margin 0.3s ease;
+}
+
+.whatsapp:hover,
+.whatsapp:focus-visible {
+    background: var(--whatsapp-dark);
+}
+
+.whatsapp:hover span,
+.whatsapp:focus-visible span {
+    max-width: 150px;
+    margin: 0 0.35rem 0 0.6rem;
+    opacity: 1;
+}
+
+.whatsapp:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Páginas com barra de compra fixa (produto, no telemóvel) */
+@media (max-width: 700px) {
+    .whatsapp {
+        right: 1rem;
+        bottom: 1rem;
+        height: 52px;
+        padding: 0 12px;
+    }
+    body:has(.buybar) .whatsapp {
+        bottom: 5.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp,
+    .whatsapp span {
+        transition: none;
+    }
+}
+
+@media print {
+    .whatsapp {
+        display: none;
+    }
+}
